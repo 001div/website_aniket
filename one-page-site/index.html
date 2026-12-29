@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aniket Dhanuk | Azad Samaj Party (Kanshi Ram)</title>
+  <meta name="description" content="Official website of Aniket Dhanuk — Azad Samaj Party (Kanshi Ram). Updates, public outreach, gallery and contact." />
+  <meta name="theme-color" content="#0A259E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip" id="skip-link">Skip to main content</a>
+
+  <aside class="notice" id="notice-bar" hidden>
+    <div class="wrap">
+      <a href="#contact" id="notice-text"></a>
+    </div>
+  </aside>
+
+  <header class="masthead" id="top">
+    <div class="wrap masthead-row">
+      <a href="#top" class="brand">
+        <img id="brand-logo" alt="" class="brand-logo" hidden />
+        <span id="brand-mark" class="brand-mark" aria-hidden="true"></span>
+        <span id="brand-name">Aniket Dhanuk</span>
+      </a>
+      <nav id="site-nav" class="nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#news" data-i18n="nav.news">News &amp; updates</a></li>
+          <li><a href="#gallery" data-i18n="nav.gallery">Photos</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="lang-toggle" class="lang" aria-label="हिन्दी में पढ़ें">हिन्दी</button>
+      <button type="button" id="menu-toggle" class="menu-button" aria-expanded="false" aria-controls="site-nav" data-i18n="menu">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1 id="hero-name"></h1>
+          <p id="hero-role" class="hero-role" hidden></p>
+          <p id="hero-intro" class="hero-intro" hidden></p>
+          <div class="hero-actions">
+            <a href="#about" class="button button-gold" data-i18n="home.about">Read the full profile</a>
+            <a href="#contact" class="button button-outline" data-i18n="home.contact">Get in touch</a>
+          </div>
+        </div>
+        <div id="hero-portrait-wrap" class="hero-portrait" hidden>
+          <img id="hero-portrait" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Figures -->
+    <section class="wrap" id="highlights-section" hidden>
+      <dl class="figures" id="highlights-list"></dl>
+    </section>
+
+    <!-- Banners -->
+    <section class="wrap section" id="banners-section" hidden>
+      <div class="stage" id="banner-stage" aria-roledescription="carousel"></div>
+    </section>
+
+    <!-- About (Mission, Vision, Biography) -->
+    <section id="about" class="band section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="about.title">About</h2>
+        </div>
+        <div class="purpose" id="about-purpose"></div>
+        <div class="article" id="about-bio-wrap" style="margin-top: 3rem" hidden>
+          <h2 data-i18n="about.biography">Background</h2>
+          <div class="prose" id="about-bio"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News & Updates -->
+    <section id="news" class="wrap section">
+      <div class="section-head">
+        <h2 data-i18n="home.latest">Latest updates</h2>
+      </div>
+      <div class="latest" id="news-container"></div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="gallery" class="band section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="home.photos">Photographs</h2>
+        </div>
+        <div class="mosaic" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Quick Reach Band -->
+    <section class="reach">
+      <div class="wrap reach-grid">
+        <div>
+          <h2 data-i18n="home.reach">Write, call or message</h2>
+          <p data-i18n="home.reachBody">Every message is read. You will normally hear back within two working days.</p>
+        </div>
+        <ul id="reach-links"></ul>
+        <a href="#contact" class="button button-gold" data-i18n="home.contact">Get in touch</a>
+      </div>
+    </section>
+
+    <!-- Full Contact Section -->
+    <section id="contact" class="wrap section">
+      <div class="section-head">
+        <h2 data-i18n="contact.title">Contact</h2>
+      </div>
+      <p class="contact-intro" data-i18n="contact.intro"></p>
+      <div class="contact-layout">
+        <dl class="contact-list" id="contact-details"></dl>
+        <div id="contact-form-wrap">
+          <form class="form" id="contact-form">
+            <div class="field">
+              <label for="c-name" data-i18n="contact.name">Your name</label>
+              <input id="c-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" />
+            </div>
+            <div class="field-pair">
+              <div class="field">
+                <label for="c-email" data-i18n="contact.emailField">Email address</label>
+                <input id="c-email" name="email" type="email" maxlength="254" autocomplete="email" />
+              </div>
+              <div class="field">
+                <label for="c-phone" data-i18n="contact.phoneField">Phone number</label>
+                <input id="c-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" />
+              </div>
+            </div>
+            <p class="field-hint" data-i18n="contact.contactHint"></p>
+            <div class="field">
+              <label for="c-subject" data-i18n="contact.subject">Subject</label>
+              <input id="c-subject" name="subject" type="text" required maxlength="200" />
+            </div>
+            <div class="field">
+              <label for="c-message" data-i18n="contact.message">Message</label>
+              <textarea id="c-message" name="message" rows="5" required minlength="10" maxlength="5000"></textarea>
+            </div>
+            <p class="form-error" id="form-error" hidden></p>
+            <button type="submit" class="button" data-i18n="contact.send">Send message</button>
+            <p class="field-hint" data-i18n="contact.privacy"></p>
+          </form>
+          <div class="form-done" id="form-done" hidden role="status">
+            <h2 data-i18n="contact.sent">Message ready</h2>
+            <p id="form-done-body"></p>
+            <div class="hero-actions" style="margin-top: 1rem">
+              <a id="form-wa-link" class="button button-gold" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a>
+              <a id="form-mail-link" class="button" hidden>Email</a>
+              <button type="button" id="form-reset" class="button button-quiet" data-i18n="contact.another">Send another message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-name" id="footer-name"></p>
+        <p id="footer-tagline"></p>
+        <address id="footer-address"></address>
+      </div>
+      <nav aria-label="Sections">
+        <h2 data-i18n="footer.pages">Sections</h2>
+        <ul class="footer-pages">
+          <li><a href="#top" data-i18n="nav.home">Home</a></li>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#news" data-i18n="nav.news">News &amp; updates</a></li>
+          <li><a href="#gallery" data-i18n="nav.gallery">Photos</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 data-i18n="footer.reach">Contact</h2>
+        <ul id="footer-contact"></ul>
+        <div id="footer-social-wrap" hidden>
+          <h2 data-i18n="footer.follow">Follow</h2>
+          <ul class="footer-social" id="footer-social"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p id="footer-copy"></p>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <dialog id="post-modal" class="modal-dialog" aria-labelledby="post-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <p id="post-modal-meta" class="entry-meta"></p>
+        <button type="button" id="post-modal-close" class="button button-quiet" data-i18n="close">Close</button>
+      </div>
+      <h2 id="post-modal-title"></h2>
+      <img id="post-modal-img" alt="" class="post-cover" hidden />
+      <div id="post-modal-body" class="prose"></div>
+    </div>
+  </dialog>
+
+  <!-- Photo Album Lightbox Modal -->
+  <dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
+    <figure>
+      <img id="lb-img" alt="" />
+      <figcaption>
+        <span id="lb-caption"></span>
+        <span id="lb-counter"></span>
+      </figcaption>
+    </figure>
+    <div class="lightbox-controls">
+      <button type="button" id="lb-prev" data-i18n="gallery.previous">Previous</button>
+      <button type="button" id="lb-close" data-i18n="close">Close</button>
+      <button type="button" id="lb-next" data-i18n="gallery.next">Next</button>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

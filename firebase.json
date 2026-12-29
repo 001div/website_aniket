@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "public": "hosting",
+    "ignore": ["firebase.json", "**/.*"],
+    "rewrites": [
+      { "source": "/api/**", "run": { "serviceId": "site-api", "region": "asia-south1" } },
+      { "source": "**", "run": { "serviceId": "site-web", "region": "asia-south1" } }
+    ]
+  }
+}

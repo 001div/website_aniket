@@ -1,0 +1,27 @@
+# Local development: PostgreSQL + API + website.  docker compose up --build
+services:
+  db:
+    image: postgres:17
+    environment: { POSTGRES_USER: site, POSTGRES_PASSWORD: site, POSTGRES_DB: site }
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U site"], interval: 3s, retries: 20 }
+  api:
+    build: ./backend
+    environment:
+      DJANGO_DEBUG: "1"
+      DATABASE_URL: postgres://site:site@db:5432/site
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,api"
+      SITE_ORIGINS: http://localhost:3000
+      ADMIN_EMAIL: admin@example.org
+      ADMIN_PASSWORD: change-this-passphrase-now
+    command: sh -c "python manage.py migrate && python manage.py bootstrap && gunicorn config.wsgi:application --bind :8080 --workers 2 --threads 4"
+    volumes: [media:/app/media]
+    depends_on: { db: { condition: service_healthy } }
+  web:
+    build:
+      context: ./frontend
+      args: { NEXT_PUBLIC_SITE_URL: http://localhost:3000, API_INTERNAL_URL: http://api:8080 }
+    environment: { API_INTERNAL_URL: http://api:8080, PORT: "3000" }
+    ports: ["3000:3000"]
+    depends_on: [api]
+volumes: { dbdata: {}, media: {} }

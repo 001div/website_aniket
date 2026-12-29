@@ -1,0 +1,12 @@
+node_modules/
+.next/
+*.pyc
+__pycache__/
+*.sqlite3
+backend/media/
+.env
+.env.local
+.firebaserc
+.firebase/
+next-env.d.ts
+*.tsbuildinfo
